@@ -77,27 +77,27 @@ const StreakTracker = () => {
     : 100
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6 pb-4">
       {/* Header */}
-      <div className="glass-card p-6">
-        <h2 className="text-3xl font-bold gradient-text mb-2">
+      <div className="glass-card p-4 md:p-6">
+        <h2 className="text-2xl md:text-3xl font-bold gradient-text mb-2">
           Streak Tracker 🔥
         </h2>
-        <p className="text-gray-600">
+        <p className="text-sm md:text-base text-gray-600">
           Keep your momentum going and unlock achievements!
         </p>
       </div>
 
       {/* Current Streak */}
-      <div className="glass-card p-8 text-center">
-        <div className="text-8xl mb-4 animate-pulse-slow">🔥</div>
-        <div className="text-6xl font-bold gradient-text mb-2">
+      <div className="glass-card p-6 md:p-8 text-center">
+        <div className="text-6xl md:text-8xl mb-3 md:mb-4 animate-pulse-slow">🔥</div>
+        <div className="text-5xl md:text-6xl font-bold gradient-text mb-2">
           {currentStreak}
         </div>
-        <p className="text-xl text-gray-700 font-semibold mb-6">
+        <p className="text-lg md:text-xl text-gray-700 font-semibold mb-4 md:mb-6">
           Day Streak
         </p>
-        <p className="text-gray-600">
+        <p className="text-sm md:text-base text-gray-600 max-w-md mx-auto">
           {currentStreak === 0 
             ? "Start a session today to begin your streak!" 
             : currentStreak === 1
@@ -107,28 +107,28 @@ const StreakTracker = () => {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="glass-card-purple p-6 text-center">
-          <div className="text-5xl font-bold text-poca-purple-700 mb-2">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4">
+        <div className="glass-card-purple p-4 md:p-6 text-center">
+          <div className="text-3xl md:text-5xl font-bold text-poca-purple-700 mb-1 md:mb-2">
             {totalSessions}
           </div>
-          <div className="text-sm text-poca-purple-600 font-semibold">
+          <div className="text-xs md:text-sm text-poca-purple-600 font-semibold">
             Total Sessions
           </div>
         </div>
-        <div className="glass-card-blue p-6 text-center">
-          <div className="text-5xl font-bold text-poca-blue-700 mb-2">
+        <div className="glass-card-blue p-4 md:p-6 text-center">
+          <div className="text-3xl md:text-5xl font-bold text-poca-blue-700 mb-1 md:mb-2">
             {longestStreak}
           </div>
-          <div className="text-sm text-poca-blue-600 font-semibold">
+          <div className="text-xs md:text-sm text-poca-blue-600 font-semibold">
             Longest Streak
           </div>
         </div>
-        <div className="glass-card p-6 text-center">
-          <div className="text-5xl font-bold text-poca-pink-700 mb-2">
+        <div className="glass-card p-4 md:p-6 text-center">
+          <div className="text-3xl md:text-5xl font-bold text-poca-pink-700 mb-1 md:mb-2">
             {achievements.filter(isUnlocked).length}
           </div>
-          <div className="text-sm text-poca-pink-600 font-semibold">
+          <div className="text-xs md:text-sm text-poca-pink-600 font-semibold">
             Achievements Unlocked
           </div>
         </div>
@@ -136,57 +136,57 @@ const StreakTracker = () => {
 
       {/* Next Achievement Progress */}
       {nextAchievement && (
-        <div className="glass-card p-6">
+        <div className="glass-card p-4 md:p-6">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-bold text-gray-800">Next Achievement</h3>
-            <span className="text-sm text-gray-600">
+            <h3 className="font-bold text-gray-800 text-sm md:text-base">Next Achievement</h3>
+            <span className="text-xs md:text-sm text-gray-600">
               {totalSessions} / {nextAchievement.requirement}
             </span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+          <div className="w-full bg-gray-200 rounded-full h-3 md:h-4 mb-3 overflow-hidden">
             <div 
               className="h-full bg-gradient-to-r from-poca-pink-500 to-poca-purple-500 rounded-full transition-all duration-500"
               style={{ width: `${Math.min(progress, 100)}%` }}
             />
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{nextAchievement.icon}</span>
+            <span className="text-2xl md:text-3xl">{nextAchievement.icon}</span>
             <div>
-              <p className="font-semibold text-gray-800">{nextAchievement.name}</p>
-              <p className="text-sm text-gray-600">{nextAchievement.description}</p>
+              <p className="font-semibold text-gray-800 text-sm md:text-base">{nextAchievement.name}</p>
+              <p className="text-xs md:text-sm text-gray-600 line-clamp-1 md:line-clamp-none">{nextAchievement.description}</p>
             </div>
           </div>
         </div>
       )}
 
       {/* Achievements Grid */}
-      <div className="glass-card p-6">
-        <h3 className="text-xl font-bold text-gray-800 mb-4">Achievements</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="glass-card p-4 md:p-6">
+        <h3 className="text-lg md:text-xl font-bold text-gray-800 mb-4">Achievements</h3>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
           {achievements.map(achievement => {
             const unlocked = isUnlocked(achievement)
             return (
               <div
                 key={achievement.id}
                 className={`
-                  p-4 rounded-poca text-center transition-all transform hover:scale-105
+                  p-3 md:p-4 rounded-2xl text-center transition-all transform hover:scale-105
                   ${unlocked 
-                    ? 'bg-gradient-to-br from-poca-pink-100 to-poca-purple-100 shadow-poca' 
+                    ? 'bg-gradient-to-br from-poca-pink-100 to-poca-purple-100 shadow-sm' 
                     : 'bg-gray-100 opacity-50 grayscale'}
                 `}
               >
-                <div className={`text-4xl mb-2 ${unlocked ? 'animate-bounce-slow' : ''}`}>
+                <div className={`text-3xl md:text-4xl mb-2 ${unlocked ? 'animate-bounce-slow' : ''}`}>
                   {achievement.icon}
                 </div>
-                <p className="font-semibold text-sm text-gray-800 mb-1">
+                <p className="font-semibold text-xs md:text-sm text-gray-800 mb-1">
                   {achievement.name}
                 </p>
-                <p className="text-xs text-gray-600">
+                <p className="text-[10px] md:text-xs text-gray-600 hidden md:block">
                   {achievement.description}
                 </p>
                 {unlocked && (
                   <div className="mt-2">
-                    <span className="badge badge-pink text-xs">✓ Unlocked</span>
+                    <span className="badge badge-pink text-[10px] md:text-xs px-2 py-0.5">Unlocked</span>
                   </div>
                 )}
               </div>
@@ -196,12 +196,14 @@ const StreakTracker = () => {
       </div>
 
       {/* Motivational Message */}
-      <div className="glass-card-purple p-6 text-center">
-        <div className="text-4xl mb-3">🐱</div>
-        <p className="text-lg font-semibold text-poca-purple-700 mb-2">
+      <div className="glass-card-purple p-4 md:p-6 text-center">
+        <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-3">
+          <img src="/icons/icon.svg" alt="Poca" className="w-full h-full drop-shadow-md" />
+        </div>
+        <p className="text-base md:text-lg font-semibold text-poca-purple-700 mb-2">
           Keep Going, You're Doing Great!
         </p>
-        <p className="text-sm text-poca-purple-600">
+        <p className="text-xs md:text-sm text-poca-purple-600">
           Every session counts. Stay consistent and watch your progress grow! 💪
         </p>
       </div>

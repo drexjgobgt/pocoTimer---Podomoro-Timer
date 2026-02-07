@@ -89,17 +89,17 @@ const DailyMotivation = () => {
     {
       text: "Study hard, stay focused, and make it happen!",
       author: "Poca the Cat",
-      emoji: "🐱"
+      emoji: "🎯"
     },
     {
       text: "Every study session brings you closer to your dreams!",
       author: "Poca the Cat",
-      emoji: "😺"
+      emoji: "⭐"
     },
     {
       text: "You're doing amazing! Keep up the great work!",
       author: "Poca the Cat",
-      emoji: "😸"
+      emoji: "✨"
     },
     {
       text: "Small progress is still progress. Keep going!",
@@ -145,49 +145,49 @@ const DailyMotivation = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 md:space-y-6 pb-4">
       {/* Header */}
-      <div className="glass-card p-6">
-        <h2 className="text-3xl font-bold gradient-text mb-2">
+      <div className="glass-card p-4 md:p-6">
+        <h2 className="text-2xl md:text-3xl font-bold gradient-text mb-2">
           Daily Motivation ✨
         </h2>
-        <p className="text-gray-600">
+        <p className="text-sm md:text-base text-gray-600">
           Get inspired and stay motivated every day!
         </p>
       </div>
 
       {/* Quote Card */}
-      <div className="glass-card p-8 text-center relative overflow-hidden">
+      <div className="glass-card p-6 md:p-12 text-center relative overflow-hidden">
         {/* Decorative elements */}
-        <div className="absolute top-4 left-4 text-6xl opacity-20">❝</div>
-        <div className="absolute bottom-4 right-4 text-6xl opacity-20">❞</div>
+        <div className="absolute top-2 left-2 md:top-4 md:left-4 text-4xl md:text-6xl opacity-10">❝</div>
+        <div className="absolute bottom-2 right-2 md:bottom-4 md:right-4 text-4xl md:text-6xl opacity-10">❞</div>
 
         {isLoading ? (
-          <div className="py-12">
-            <div className="w-16 h-16 mx-auto mb-4 animate-bounce-slow">
+          <div className="py-8 md:py-12">
+            <div className="w-12 h-12 md:w-16 md:h-16 mx-auto mb-4 animate-bounce-slow">
               <img src="/icons/icon.svg" alt="Loading" className="w-full h-full drop-shadow-md" />
             </div>
-            <p className="text-gray-600">Getting your daily motivation...</p>
+            <p className="text-sm md:text-base text-gray-600">Getting your daily motivation...</p>
           </div>
         ) : quote ? (
-          <div className="relative z-10 py-6">
-            <div className="text-6xl mb-6 animate-float">{quote.emoji}</div>
-            <blockquote className="text-2xl md:text-3xl font-bold text-gray-800 mb-6 leading-relaxed">
+          <div className="relative z-10 py-4 md:py-6">
+            <div className="text-5xl md:text-6xl mb-4 md:mb-6 animate-float">{quote.emoji}</div>
+            <blockquote className="text-xl md:text-3xl font-bold text-gray-800 mb-4 md:mb-6 leading-relaxed px-2">
               "{quote.text}"
             </blockquote>
-            <p className="text-lg text-poca-purple-600 font-semibold">
+            <p className="text-base md:text-lg text-poca-purple-600 font-semibold">
               — {quote.author}
             </p>
           </div>
         ) : null}
 
         {/* Actions */}
-        <div className="flex gap-4 justify-center mt-8">
-          <button onClick={getNewQuote} className="btn-primary">
+        <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center mt-6 md:mt-8">
+          <button onClick={getNewQuote} className="btn-primary w-full sm:w-auto text-sm md:text-base py-3">
             🎲 New Quote
           </button>
           {navigator.share && (
-            <button onClick={shareQuote} className="btn-secondary">
+            <button onClick={shareQuote} className="btn-secondary w-full sm:w-auto text-sm md:text-base py-3">
               📤 Share
             </button>
           )}
@@ -195,32 +195,32 @@ const DailyMotivation = () => {
       </div>
 
       {/* Encouragement Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="glass-card-purple p-6">
-          <div className="text-4xl mb-3">🎯</div>
-          <h3 className="font-bold text-poca-purple-700 mb-2">Set Your Goals</h3>
-          <p className="text-sm text-poca-purple-600">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+        <div className="glass-card-purple p-4 md:p-6">
+          <div className="text-3xl md:text-4xl mb-2 md:mb-3">🎯</div>
+          <h3 className="font-bold text-poca-purple-700 mb-1 md:mb-2 text-lg">Set Your Goals</h3>
+          <p className="text-xs md:text-sm text-poca-purple-600">
             Write down what you want to achieve today and work towards it step by step!
           </p>
         </div>
-        <div className="glass-card-blue p-6">
-          <div className="text-4xl mb-3">🌈</div>
-          <h3 className="font-bold text-poca-blue-700 mb-2">Stay Positive</h3>
-          <p className="text-sm text-poca-blue-600">
+        <div className="glass-card-blue p-4 md:p-6">
+          <div className="text-3xl md:text-4xl mb-2 md:mb-3">🌈</div>
+          <h3 className="font-bold text-poca-blue-700 mb-1 md:mb-2 text-lg">Stay Positive</h3>
+          <p className="text-xs md:text-sm text-poca-blue-600">
             A positive mindset is your superpower. Believe in yourself and keep pushing forward!
           </p>
         </div>
-        <div className="glass-card p-6">
-          <div className="text-4xl mb-3">💪</div>
-          <h3 className="font-bold text-poca-mint-700 mb-2">Build Consistency</h3>
-          <p className="text-sm text-poca-mint-600">
+        <div className="glass-card p-4 md:p-6">
+          <div className="text-3xl md:text-4xl mb-2 md:mb-3">💪</div>
+          <h3 className="font-bold text-poca-mint-700 mb-1 md:mb-2 text-lg">Build Consistency</h3>
+          <p className="text-xs md:text-sm text-poca-mint-600">
             Small daily improvements lead to stunning results. Keep your streak going!
           </p>
         </div>
-        <div className="glass-card p-6">
-          <div className="text-4xl mb-3">🎉</div>
-          <h3 className="font-bold text-poca-pink-700 mb-2">Celebrate Wins</h3>
-          <p className="text-sm text-poca-pink-600">
+        <div className="glass-card p-4 md:p-6">
+          <div className="text-3xl md:text-4xl mb-2 md:mb-3">🎉</div>
+          <h3 className="font-bold text-poca-pink-700 mb-1 md:mb-2 text-lg">Celebrate Wins</h3>
+          <p className="text-xs md:text-sm text-poca-pink-600">
             Every completed session is a victory. Be proud of your progress!
           </p>
         </div>

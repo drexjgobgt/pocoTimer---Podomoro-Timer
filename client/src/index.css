@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,37 +6,38 @@
 
 @layer base {
   body {
-    @apply font-poca bg-[#FFF5F7] text-gray-700 min-h-screen overflow-x-hidden;
+    @apply font-poca bg-[#FFF5F7] text-gray-700 min-h-screen overflow-x-hidden selection:bg-poca-pink-200 selection:text-poca-pink-900;
     background-image: 
-      radial-gradient(at 0% 0%, rgba(255, 117, 160, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(180, 153, 255, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, rgba(45, 212, 191, 0.15) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, rgba(255, 117, 160, 0.12) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(180, 153, 255, 0.12) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(45, 212, 191, 0.12) 0px, transparent 50%);
     background-attachment: fixed;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
 @layer components {
-  /* Natural Glassmorphism */
+  /* Natural Glassmorphism - Enhanced */
   .glass-card {
-    @apply bg-white/60 backdrop-blur-xl rounded-[2rem] shadow-sm border border-white/50 transition-all duration-300 hover:shadow-md hover:bg-white/70;
+    @apply bg-white/70 backdrop-blur-xl rounded-[2rem] shadow-sm border border-white/60 transition-all duration-300 hover:shadow-poca hover:bg-white/80;
   }
 
   .glass-card-purple {
-    @apply bg-[#F4F1FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#E1D6FF]/50 transition-all duration-300;
+    @apply bg-[#F4F1FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#E1D6FF]/60 transition-all duration-300 hover:shadow-poca-purple;
   }
 
   .glass-card-blue {
-    @apply bg-[#F0F9FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#BAE6FD]/50 transition-all duration-300;
+    @apply bg-[#F0F9FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#BAE6FD]/60 transition-all duration-300 hover:shadow-poca-blue;
   }
 
   .glass-button {
-    @apply active:scale-95 transition-all duration-200 shadow-sm hover:shadow-md;
+    @apply active:scale-95 transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer select-none;
   }
 
   /* Buttons with Organic Feel */
   .btn-primary {
-    @apply glass-button px-6 py-3 bg-gradient-to-r from-poca-pink-400 to-poca-pink-500 text-white rounded-2xl font-bold tracking-wide hover:opacity-90;
+    @apply glass-button px-6 py-3 bg-gradient-to-r from-poca-pink-400 to-poca-pink-500 text-white rounded-2xl font-bold tracking-wide hover:opacity-90 hover:-translate-y-0.5 shadow-poca;
   }
 
   .btn-secondary {
@@ -49,21 +50,30 @@
 
   /* Form Elements */
   .input-field {
-    @apply w-full px-5 py-3 bg-white/50 rounded-2xl border-2 border-transparent focus:border-poca-purple-300 focus:bg-white focus:outline-none transition-all duration-200 placeholder-gray-400 font-medium;
+    @apply w-full px-5 py-3 bg-white/60 rounded-2xl border-2 border-transparent focus:border-poca-purple-300 focus:bg-white focus:outline-none transition-all duration-200 placeholder-gray-400 font-medium hover:bg-white/80;
   }
 
   /* Navigation */
   .nav-item {
-    @apply flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-gray-500 transition-all duration-200 hover:bg-white/50 hover:text-poca-pink-500;
+    @apply flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-gray-500 transition-all duration-200 hover:bg-white/60 hover:text-poca-pink-500;
   }
   
   .nav-item.active {
-    @apply bg-white text-poca-pink-600 shadow-sm text-poca-pink-500;
+    @apply bg-white text-poca-pink-600 shadow-sm shadow-poca-pink-100;
+  }
+
+  /* Mobile Bottom Nav Item */
+  .mobile-nav-item {
+    @apply flex flex-col items-center justify-center p-2 rounded-2xl transition-all duration-200 text-gray-400 font-medium text-xs gap-1 flex-1;
+  }
+
+  .mobile-nav-item.active {
+    @apply text-poca-pink-500 font-bold bg-white/50; 
   }
 
   /* Badges */
   .badge {
-    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm;
   }
 
   .badge-pink { @apply bg-poca-pink-100 text-poca-pink-600; }
@@ -73,17 +83,17 @@
 
   /* Tooltip */
   .tooltip {
-    @apply absolute invisible opacity-0 group-hover:visible group-hover:opacity-100 bg-gray-800/90 text-white text-xs rounded-xl py-2 px-3 z-50 whitespace-nowrap transition-all duration-200 transform translate-y-2 group-hover:translate-y-0;
+    @apply absolute invisible opacity-0 group-hover:visible group-hover:opacity-100 bg-gray-800/90 text-white text-xs rounded-xl py-2 px-3 z-50 whitespace-nowrap transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 backdrop-blur-sm;
   }
 }
 
 @layer utilities {
   .font-poca {
-    font-family: 'Nunito', 'Quicksand', sans-serif;
+    font-family: 'Outfit', 'Quicksand', sans-serif;
   }
   
   .text-shadow {
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
   }
 
   .gradient-text {
@@ -92,7 +102,11 @@
 
   /* Animated Blobs */
   .blob {
-    @apply absolute rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob;
+    @apply absolute rounded-full mix-blend-multiply filter blur-[60px] opacity-60 animate-blob;
+  }
+  
+  .glass-panel {
+    @apply bg-white/40 backdrop-blur-md border border-white/40 shadow-sm;
   }
 }
 
@@ -105,7 +119,7 @@
 }
 
 .animate-blob {
-  animation: blob 7s infinite;
+  animation: blob 10s infinite;
 }
 
 .animation-delay-2000 {
@@ -116,6 +130,20 @@
   animation-delay: 4s;
 }
 
+/* Smooth fade in */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 100ms; }
+.stagger-2 { animation-delay: 200ms; }
+.stagger-3 { animation-delay: 300ms; }
+
 /* Smooth Scrolling */
 html {
   scroll-behavior: smooth;
@@ -124,6 +152,7 @@ html {
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
