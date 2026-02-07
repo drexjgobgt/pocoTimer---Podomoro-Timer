@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-poca bg-[#FFF5F7] text-gray-700 min-h-screen overflow-x-hidden;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(255, 117, 160, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(180, 153, 255, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(45, 212, 191, 0.15) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  /* Natural Glassmorphism */
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-xl rounded-[2rem] shadow-sm border border-white/50 transition-all duration-300 hover:shadow-md hover:bg-white/70;
+  }
+
+  .glass-card-purple {
+    @apply bg-[#F4F1FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#E1D6FF]/50 transition-all duration-300;
+  }
+
+  .glass-card-blue {
+    @apply bg-[#F0F9FF]/80 backdrop-blur-xl rounded-[2rem] border border-[#BAE6FD]/50 transition-all duration-300;
+  }
+
+  .glass-button {
+    @apply active:scale-95 transition-all duration-200 shadow-sm hover:shadow-md;
+  }
+
+  /* Buttons with Organic Feel */
+  .btn-primary {
+    @apply glass-button px-6 py-3 bg-gradient-to-r from-poca-pink-400 to-poca-pink-500 text-white rounded-2xl font-bold tracking-wide hover:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply glass-button px-6 py-3 bg-white text-poca-purple-600 rounded-2xl font-bold border-2 border-transparent hover:border-poca-purple-100;
+  }
+
+  .btn-icon {
+    @apply glass-button p-3 bg-white rounded-xl text-gray-600 hover:text-poca-pink-500 hover:bg-poca-pink-50;
+  }
+
+  /* Form Elements */
+  .input-field {
+    @apply w-full px-5 py-3 bg-white/50 rounded-2xl border-2 border-transparent focus:border-poca-purple-300 focus:bg-white focus:outline-none transition-all duration-200 placeholder-gray-400 font-medium;
+  }
+
+  /* Navigation */
+  .nav-item {
+    @apply flex items-center gap-4 px-4 py-3 rounded-2xl font-bold text-gray-500 transition-all duration-200 hover:bg-white/50 hover:text-poca-pink-500;
+  }
+  
+  .nav-item.active {
+    @apply bg-white text-poca-pink-600 shadow-sm text-poca-pink-500;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .badge-pink { @apply bg-poca-pink-100 text-poca-pink-600; }
+  .badge-purple { @apply bg-poca-purple-100 text-poca-purple-600; }
+  .badge-blue { @apply bg-poca-blue-100 text-poca-blue-600; }
+  .badge-mint { @apply bg-poca-mint-100 text-poca-mint-600; }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute invisible opacity-0 group-hover:visible group-hover:opacity-100 bg-gray-800/90 text-white text-xs rounded-xl py-2 px-3 z-50 whitespace-nowrap transition-all duration-200 transform translate-y-2 group-hover:translate-y-0;
+  }
+}
+
+@layer utilities {
+  .font-poca {
+    font-family: 'Nunito', 'Quicksand', sans-serif;
+  }
+  
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-poca-pink-500 to-poca-purple-600 bg-clip-text text-transparent;
+  }
+
+  /* Animated Blobs */
+  .blob {
+    @apply absolute rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob;
+  }
+}
+
+/* Custom Animations */
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFD1DC;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFB7C5;
+}

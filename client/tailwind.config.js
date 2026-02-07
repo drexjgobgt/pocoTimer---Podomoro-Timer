@@ -1,0 +1,105 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Cute pastel theme colors
+        'poca-pink': {
+          50: '#FFF5F7',
+          100: '#FFE4EC',
+          200: '#FFC9D9',
+          300: '#FFADC6',
+          400: '#FF91B3',
+          500: '#FF75A0',
+          600: '#FF5E8D',
+          700: '#E6547E',
+          800: '#CC4A6F',
+          900: '#B34060',
+        },
+        'poca-purple': {
+          50: '#F8F5FF',
+          100: '#F0EBFF',
+          200: '#E1D6FF',
+          300: '#D2C2FF',
+          400: '#C3ADFF',
+          500: '#B499FF',
+          600: '#A585FF',
+          700: '#9670E6',
+          800: '#875CCC',
+          900: '#7847B3',
+        },
+        'poca-blue': {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
+          300: '#7DD3FC',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
+          800: '#075985',
+          900: '#0C4A6E',
+        },
+        'poca-mint': {
+          50: '#F0FDF9',
+          100: '#CCFBEF',
+          200: '#99F6E0',
+          300: '#5EEAD4',
+          400: '#2DD4BF',
+          500: '#14B8A6',
+          600: '#0D9488',
+          700: '#0F766E',
+          800: '#115E59',
+          900: '#134E4A',
+        },
+        'poca-peach': {
+          50: '#FFF7ED',
+          100: '#FFEDD5',
+          200: '#FED7AA',
+          300: '#FDBA74',
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+          700: '#C2410C',
+          800: '#9A3412',
+          900: '#7C2D12',
+        },
+      },
+      fontFamily: {
+        'poca': ['Quicksand', 'Poppins', 'sans-serif'],
+      },
+      borderRadius: {
+        'poca': '1.5rem',
+        'poca-lg': '2rem',
+        'poca-xl': '2.5rem',
+      },
+      boxShadow: {
+        'poca': '0 4px 20px rgba(255, 117, 160, 0.15)',
+        'poca-lg': '0 8px 30px rgba(255, 117, 160, 0.2)',
+        'poca-purple': '0 4px 20px rgba(180, 153, 255, 0.15)',
+        'poca-blue': '0 4px 20px rgba(56, 189, 248, 0.15)',
+      },
+      animation: {
+        'bounce-slow': 'bounce 2s infinite',
+        'wiggle': 'wiggle 1s ease-in-out infinite',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'float': 'float 3s ease-in-out infinite',
+      },
+      keyframes: {
+        wiggle: {
+          '0%, 100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(3deg)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
+    },
+  },
+  plugins: [],
+}
